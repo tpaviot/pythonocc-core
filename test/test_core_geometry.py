@@ -775,7 +775,7 @@ def test_surface_local_properties():
     # GeomLProp_SLPropsBase template since occt 8.0
     sphere = Geom_SphericalSurface(gp_Ax3(), 2.0)
     props = GeomLProp_SLProps(sphere, 0.3, 0.4, 2, 1e-6)
-    # occt 8.0.1: the curvature getters are written
+    # occt 8.0.1 and 8.0.2: the curvature getters are written
     # RequireCurvature(*this, myGausCurv), so the stored value is passed by
     # value before IsCurvatureDefined() computes it. The first getter called
     # on fresh parameters returns 0.0 unless IsCurvatureDefined() is called
@@ -797,10 +797,10 @@ def test_surface_local_properties():
 
 @pytest.mark.xfail(
     strict=False,
-    reason="occt 8.0.1 evaluates the curvature value before computing it",
+    reason="occt 8.0.1 and 8.0.2 evaluate the curvature value before computing it",
 )
 def test_surface_local_properties_first_getter():
-    # documents the occt 8.0.1 bug worked around in
+    # documents the occt 8.0.1 and 8.0.2 bug worked around in
     # test_surface_local_properties: passes once fixed upstream
     props = GeomLProp_SLProps(Geom_SphericalSurface(gp_Ax3(), 2.0), 0.3, 0.4, 2, 1e-6)
     assert props.GaussianCurvature() == pytest.approx(0.25)

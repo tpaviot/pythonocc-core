@@ -470,7 +470,7 @@ NCollection_Array2 declares a Value(row, col).
             }
             // the BSpline, Bezier and offset curves are evaluated by
             // GeomGridEval_Curve, faster than a Value call for each parameter, the
-            // analytic curves are not. OCCT 8.0.1: it returns wrong BSpline
+            // analytic curves are not. OCCT 8.0.1 and 8.0.2: it returns wrong BSpline
             // points for unsorted parameters
             NCollection_Array1<gp_Pnt> aPoints;
             if (nRowsU > 0) {

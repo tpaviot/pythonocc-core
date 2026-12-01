@@ -41,7 +41,7 @@ pythonOCC 8.0.1.2 requires the following components:
 |-----------|---------|---------|
 | Python | ≥ 3.10 | Runtime environment |
 | NumPy | ≥ 1.17 | Arrays of the Geom, Poly, TColStd, TColgp... modules |
-| OpenCascade | 8.0.1 | Core CAD functionality |
+| OpenCascade | 8.0.2 | Core CAD functionality |
 | SWIG | 4.2.1 to 4.5.1 | Interface generation |
 | CMake | ≥ 3.18 | Build system |
 
@@ -86,12 +86,12 @@ sudo make install
 
 ### 3. Building OpenCascade (Linux)
 
-Download and extract OpenCascade 8.0.1:
+Download and extract OpenCascade 8.0.2:
 
 ```bash
-wget https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V8_0_1.tar.gz
-tar -xvzf V8_0_1.tar.gz
-cd OCCT-8_0_1
+wget https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V8_0_2.tar.gz
+tar -xvzf V8_0_2.tar.gz
+cd OCCT-8_0_2
 mkdir cmake-build
 cd cmake-build
 ```
@@ -99,7 +99,7 @@ cd cmake-build
 Configure and build OpenCascade:
 
 ```bash
-cmake -DINSTALL_DIR=/opt/occt801 \
+cmake -DINSTALL_DIR=/opt/occt802 \
       -DBUILD_RELEASE_DISABLE_EXCEPTIONS=OFF \
       ..
 
@@ -110,7 +110,7 @@ sudo make install
 Add OpenCascade libraries to the system:
 
 ```bash
-sudo bash -c 'echo "/opt/occt801/lib" >> /etc/ld.so.conf.d/occt.conf'
+sudo bash -c 'echo "/opt/occt802/lib" >> /etc/ld.so.conf.d/occt.conf'
 sudo ldconfig
 ```
 
@@ -127,8 +127,8 @@ mkdir cmake-build && cd cmake-build
 PYTHONOCC_INSTALL_DIRECTORY=${PYTHONOCC_INSTALL_DIRECTORY:-/usr/local}
 
 cmake \
-    -DOCCT_INCLUDE_DIR=/opt/occt801/include/opencascade \
-    -DOCCT_LIBRARY_DIR=/opt/occt801/lib \
+    -DOCCT_INCLUDE_DIR=/opt/occt802/include/opencascade \
+    -DOCCT_LIBRARY_DIR=/opt/occt802/lib \
     -DCMAKE_BUILD_TYPE=Release \
     -DPYTHONOCC_INSTALL_DIRECTORY=$PYTHONOCC_INSTALL_DIRECTORY \
     ..
@@ -139,7 +139,7 @@ make -j$(nproc) && sudo make install
 Add OpenCascade libraries to your environment:
 
 ```bash
-echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/occt801/lib' >> ~/.bashrc
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/occt802/lib' >> ~/.bashrc
 source ~/.bashrc
 ```
 
@@ -171,7 +171,7 @@ Before starting the build process, ensure your system meets these requirements:
 | Git | Latest | [Download](https://git-scm.com/download/win) |
 | RapidJSON | Latest | [Download](https://github.com/Tencent/rapidjson.git) |
 | SWIG | 4.2.1 to 4.5.1 | [Download](http://www.swig.org/download.html) |
-| OpenCascade | 8.0.1 | [Download](https://dev.opencascade.org/download) |
+| OpenCascade | 8.0.2 | [Download](https://dev.opencascade.org/download) |
 
 ## Build Process (Windows)
 
@@ -209,18 +209,18 @@ Binaries for dependencies can be downloaded at https://dev.opencascade.org/resou
 
 ### 2. Installing OpenCascade (Windows)
 
-1. Download OpenCascade 8.0.1 for Windows
-2. Extract to, for example, occt-8.0.1
+1. Download OpenCascade 8.0.2 for Windows
+2. Extract to, for example, occt-8.0.2
 
 If the binaries are not available, consider compiling by yourself OCCT on Windows. Refer to the official OpenCascade Technology documentation https://dev.opencascade.org/doc/overview/html/build_upgrade.html
 
 When installing OpenCascade and third-party libraries, you should have a structure similar to the one described at https://dev.opencascade.org/doc/overview/html/index.html#intro_install_windows
 
-C:\OpenCASCADE-8.0.1-vc10-64
+C:\OpenCASCADE-8.0.2-vc10-64
 ├── ffmpeg-3.3.4-gpl-64
 ├── freeimage-3.17.0-vc10-64
 ├── freetype-2.6.3-vc10-64
-├── occt-8.0.1
+├── occt-8.0.2
 ├── qt486-vc10-64
 ├── tclkit-86-64
 ├── vtk-6.1.0-vc10-64
@@ -244,16 +244,16 @@ cd cmake-build
 ```batch
 cmake -G "Visual Studio 17 2022" -A x64 ^
     -DCMAKE_BUILD_TYPE=Release ^
-    -DOCCT_INCLUDE_DIR=C:\OpenCASCADE-8.0.1-vc10-64\occt-8.0.1\inc ^
-    -DOCCT_LIBRARY_DIR=C:\OpenCASCADE-8.0.1-vc10-64\occt-8.0.1\win64\vc14\lib ^
-    -DOCCT_ESSENTIALS_ROOT=C:\OpenCASCADE-8.0.1-vc10-64
+    -DOCCT_INCLUDE_DIR=C:\OpenCASCADE-8.0.2-vc10-64\occt-8.0.2\inc ^
+    -DOCCT_LIBRARY_DIR=C:\OpenCASCADE-8.0.2-vc10-64\occt-8.0.2\win64\vc14\lib ^
+    -DOCCT_ESSENTIALS_ROOT=C:\OpenCASCADE-8.0.2-vc10-64
     ..
 ```
 
 If using CMake GUI, make sure to set these two variables before clicking the "Generate" button:
 ```
-OCCT_INCLUDE_DIR=C:\OpenCASCADE-8.0.1-vc10-64\occt-8.0.1\inc
-OCCT_LIBRARY_DIR=C:\OpenCASCADE-8.0.1-vc10-64\occt-8.0.1\win64\vc14\lib
+OCCT_INCLUDE_DIR=C:\OpenCASCADE-8.0.2-vc10-64\occt-8.0.2\inc
+OCCT_LIBRARY_DIR=C:\OpenCASCADE-8.0.2-vc10-64\occt-8.0.2\win64\vc14\lib
 ```
 
 4. Build:
