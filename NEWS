@@ -1,7 +1,10 @@
-Version 8.0.1.3 - November 2026
-===============================
+Version 8.0.2 - December 2026
+=============================
 
-This release requires opencascade-8.0.1
+This release requires opencascade-8.0.2
+
+* wrapper: upgrade to OpenCASCADE 8.0.2, a bugfix release of OCCT with an
+  unchanged API: the wrappers only differ by their docstrings
 
 * wrapper: the TopoDS_Shapes are pickled in the binary format of BinTools
   instead of the BRep text: 2.2 times smaller, pickle.dumps 3 to 4 times
