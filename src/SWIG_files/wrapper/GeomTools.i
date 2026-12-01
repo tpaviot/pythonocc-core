@@ -162,7 +162,7 @@ theValue: double
 
 Description
 -----------
-Reads the double value from the stream. Zero is read in case of error.
+Reads a whitespace-delimited double from the stream. Sets the value to zero if extraction fails. @param[in,out] IS input stream @param[out] theValue converted value Sets the stream failbit and leaves the value zero if the number is too long.
 ") GetReal;
 		static void GetReal(std::istream & IS, Standard_Real &OutValue);
 

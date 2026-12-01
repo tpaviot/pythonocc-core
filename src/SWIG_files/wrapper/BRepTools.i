@@ -525,7 +525,8 @@ bool
 
 Description
 -----------
-Reads a Shape from <File>, returns it in <Sh>. <B> is used to build the shape.
+Reads a Shape from <File>, returns it in <Sh>. <B> is used to build the shape. 
+Return: false if the file cannot be opened, contains no shapes, or an input stream failure occurs.
 ") Read;
 		static bool Read(TopoDS_Shape & Sh, const char * const File, const BRep_Builder & B, const Message_ProgressRange & theProgress = Message_ProgressRange());
 

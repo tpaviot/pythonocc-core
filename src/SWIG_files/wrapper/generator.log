@@ -3,13 +3,13 @@
 ############################
 Running pythonocc-generator.
 ############################
-git revision : 5ac1100
+git revision : 215a164
 
-operating system : Linux 64bit 7.0.0-43-generic
+operating system : Linux 64bit 7.0.0-44-generic
 
-occt version targeted : 8.0.1
+occt version targeted : 8.0.2
 
-date : 2026-11-17 03:16:54.398692+01:00
+date : 2026-12-01 04:50:46.942963+01:00
 ############################
 
 [INFO ]  Processing toolkit TKernel ===
@@ -11195,7 +11195,7 @@ date : 2026-11-17 03:16:54.398692+01:00
 [INFO ]  Class: XmlTObjDrivers_XYZDriver
 [INFO ]  
 #################################################
-SWIG interface file generation completed in 76.28s
+SWIG interface file generation completed in 13.75s
 #################################################
 
 [INFO ]  Number of classes: 4169
